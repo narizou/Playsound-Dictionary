@@ -12,7 +12,7 @@
         <h1>ジャンル別音検索</h1>
         
         <!-- ジャンル選択メニュー（複数選択可能） -->
-        <select id="genreSelect" multiple onchange="searchDictionary()">
+        <select id="genreSelect" multiple onchange="search()">
             <option value="斬撃">斬撃</option>
             <option value="弓">弓</option>
             <option value="銃">銃</option>
@@ -37,6 +37,6 @@
         <div id="result"></div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js" type="module"></script>
 </body>
 </html>

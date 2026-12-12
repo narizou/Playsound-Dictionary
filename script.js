@@ -1,11 +1,10 @@
 
-window.search = search
-window.copyToClipboard = copyToClipboard
-window.play = play
-
 const soundDB = 'https://raw.githubusercontent.com/misode/mcmeta'
 const sounds = await (await fetch(`${soundDB}/summary/sounds/data.min.json`)).json()
 
+window.search = search
+window.copyToClipboard = copyToClipboard
+window.play = play
 
 const dictionary = [
     { name: "アメジストが破壊される", id: "block.amethyst_cluster.break", genre: ["氷", "石・金属", "ダメージ"] },
@@ -121,7 +120,7 @@ function search() {
                     <span>${entry.name} (<code>${entry.id}</code>) 
                         <button onclick="copyToClipboard('${entry.id}')">コピー</button>
                     </span><br>
-                    <button onclick="play('${entry.id}')">再生</button><<br>
+                    <button onclick="play('${entry.id}')">再生</button><br>
                     <font size="2">ジャンル: ${entry.genre.join(", ")}</font>
                 </div>
             `;
@@ -138,40 +137,6 @@ function copyToClipboard(text) {
             if (btn.innerText === "コピー" && btn.onclick.toString().includes(text)) {
                 btn.innerText = "コピー完了！";
                 setTimeout(() => btn.innerText = "コピー", 1500);
-            }
-        });
-    }).catch(console.error);
-    play(text)
-}
-
-
-function play(name, volume = 1, pitch = 1) {
- = "コピー", 1500);
-            }
-        });
-    }).catch(console.error);
-    play(text)
-}
-
-
-function play(name, volume = 1, pitch = 1) {
- = "コピー", 1500);
- // 別のサウンドイベントを参照してるって？　たらいまわししやがってぇ...！(console.error);
-    play(text)
-}
-
-
-function play(name, volume = 1, pitch = 1) {
- = "コピー", 1500);
-            }
-        });
-    }).catch(console.error);
-    play(text)
-}
-
-
-function play(name, volume = 1, pitch = 1) {
-t = "コピー", 1500);
             }
         });
     }).catch(console.error);

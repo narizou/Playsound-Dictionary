@@ -1,6 +1,16 @@
 
 const soundDB = 'https://raw.githubusercontent.com/misode/mcmeta'
-const sounds = await (await fetch(`${soundDB}/summary/sounds/data.min.json`)).json()
+// トップレベル await で待つと、取得完了まで下の window.xxx 登録が実行されず
+// その間に onchange が走ると "search is not defined" になるため、待たずに Promise で保持する
+const soundsPromise = fetch(`${soundDB}/summary/sounds/data.min.json`)
+    .then(res => {
+        if (!res.ok) throw new Error(`サウンド一覧の取得に失敗: ${res.status}`)
+        return res.json()
+    })
+    .catch(err => {
+        console.error(err)
+        return {}
+    })
 
 window.search = search
 window.copyToClipboard = copyToClipboard
@@ -144,7 +154,8 @@ function copyToClipboard(text) {
 }
 
 
-function play(name, volume = 1, pitch = 1) {
+async function play(name, volume = 1, pitch = 1) {
+  const sounds = await soundsPromise
   const list = sounds[name]?.sounds
   if (!list?.length) return // えあんたリストじゃないの？帰んなさいな
   const entry = list[Math.floor(Math.random() * list.length)] // ランダム再生
